@@ -847,12 +847,17 @@ section{ padding-block:clamp(3.5rem, 7vw, 6.5rem); }
 .motivo-hint.is-visible{ opacity:1; }
 
 /* --- Mapa de contacto --- */
+.contact-grid{
+  display:grid; grid-template-columns:1.05fr 1fr; gap:2rem;
+  margin-top:2.6rem; align-items:start;
+}
+@media (max-width: 900px){ .contact-grid{ grid-template-columns:1fr; } }
+
 .contact-map{
-  margin-top:2.6rem;
   border:1px solid var(--fog-deep); border-radius:var(--radius-md);
   overflow:hidden; background:var(--white);
 }
-.contact-map-visual{ position:relative; height:340px; overflow:hidden; }
+.contact-map-visual{ position:relative; height:320px; overflow:hidden; flex-shrink:0; }
 .contact-map-visual svg{ width:100%; height:100%; display:block; }
 .contact-map-badge{
   position:absolute; top:.9rem; right:.9rem;
@@ -1109,76 +1114,78 @@ section{ padding-block:clamp(3.5rem, 7vw, 6.5rem); }
 
 <!-- ===================== CONTACTO ===================== -->
 <section class="section-white" style="padding-top:calc(var(--nav-h, 70px) + clamp(2.5rem, 6vw, 4.5rem));">
-  <div class="container" style="max-width:720px;">
-    <div class="reveal">
+  <div class="container" style="max-width:1160px;">
+    <div class="reveal" style="max-width:640px;">
       <span class="eyebrow" style="color:var(--coral)">Contacto</span>
       <h1 style="font-size:var(--step-4); margin-top:.8rem;">Hablemos.</h1>
       <p class="lede" style="margin-top:1rem;">Selecciona el motivo de tu consulta y te contactamos en menos de 48 horas.</p>
     </div>
 
-    <form class="form-shell reveal reveal-delay-1" style="margin-top:2.6rem;" onsubmit="return false;">
-      <div class="form-row">
-        <div class="field">
-          <label for="nombre">Nombre</label>
-          <input id="nombre" type="text" placeholder="Tu nombre completo">
+    <div class="contact-grid">
+      <form class="form-shell reveal reveal-delay-1" onsubmit="return false;">
+        <div class="form-row">
+          <div class="field">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" type="text" placeholder="Tu nombre completo">
+          </div>
+          <div class="field">
+            <label for="correo">Correo</label>
+            <input id="correo" type="email" placeholder="tu@empresa.com">
+          </div>
         </div>
         <div class="field">
-          <label for="correo">Correo</label>
-          <input id="correo" type="email" placeholder="tu@empresa.com">
+          <label for="motivo">Motivo de contacto</label>
+          <select id="motivo" required>
+            <option value="" disabled selected>Selecciona un motivo</option>
+            <option value="ventas">Ventas</option>
+            <option value="rrhh">Personas / Recursos Humanos</option>
+            <option value="agua-dulce">Agua dulce</option>
+            <option value="planta">Planta</option>
+            <option value="corporativos">Asuntos corporativos</option>
+            <option value="inversionistas">Inversionistas</option>
+            <option value="prensa">Prensa</option>
+            <option value="otro">Otro</option>
+          </select>
+          <p class="motivo-hint" id="motivoHint"></p>
         </div>
-      </div>
-      <div class="field">
-        <label for="motivo">Motivo de contacto</label>
-        <select id="motivo" required>
-          <option value="" disabled selected>Selecciona un motivo</option>
-          <option value="ventas">Ventas</option>
-          <option value="rrhh">Personas / Recursos Humanos</option>
-          <option value="agua-dulce">Agua dulce</option>
-          <option value="planta">Planta</option>
-          <option value="corporativos">Asuntos corporativos</option>
-          <option value="inversionistas">Inversionistas</option>
-          <option value="prensa">Prensa</option>
-          <option value="otro">Otro</option>
-        </select>
-        <p class="motivo-hint" id="motivoHint"></p>
-      </div>
-      <div class="field">
-        <label for="mensaje">Mensaje</label>
-        <textarea id="mensaje" placeholder="Cuéntanos en qué te podemos ayudar"></textarea>
-      </div>
-      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
-        <span class="coord">*Formulario visual — sin conexión real en este prototipo</span>
-        <button type="submit" class="btn btn-primary">Enviar mensaje</button>
-      </div>
-    </form>
+        <div class="field">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" placeholder="Cuéntanos en qué te podemos ayudar"></textarea>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+          <span class="coord">*Formulario visual — sin conexión real en este prototipo</span>
+          <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+        </div>
+      </form>
 
-    <div class="contact-map reveal reveal-delay-2">
-      <div class="contact-map-visual" role="img" aria-label="Mapa referencial de la ubicación de Multi X en Puerto Montt">
-        <svg viewBox="0 0 800 340" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-          <rect x="0" y="0" width="800" height="340" fill="#EAF0F3"/>
-          <path d="M0 40h800M0 100h800M0 160h800M0 220h800M0 280h800" stroke="#D7E1E6" stroke-width="1"/>
-          <path d="M60 0v340M160 0v340M280 0v340M420 0v340M560 0v340M700 0v340" stroke="#D7E1E6" stroke-width="1"/>
-          <path d="M0 250C140 210 220 260 340 200 460 140 560 190 800 120" stroke="#C9D6DC" stroke-width="22" fill="none" stroke-linecap="round"/>
-          <path d="M0 250C140 210 220 260 340 200 460 140 560 190 800 120" stroke="#DCE6EA" stroke-width="16" fill="none" stroke-linecap="round"/>
-          <path d="M120 340C160 260 150 180 230 150" stroke="#C9D6DC" stroke-width="14" fill="none" stroke-linecap="round"/>
-          <path d="M540 0C560 60 520 100 560 170" stroke="#C9D6DC" stroke-width="14" fill="none" stroke-linecap="round"/>
-          <path d="M-20 300C120 340 260 300 400 340c120 30 260 -10 420 40v-40H-20Z" fill="#BFD8DE"/>
-          <g transform="translate(400,150)">
-            <ellipse cx="0" cy="38" rx="26" ry="8" fill="#0A2438" opacity=".12"/>
-            <path d="M0 0C-16 0 -28 12 -28 28c0 20 28 46 28 46s28-26 28-46C28 12 16 0 0 0Z" fill="#FF595A"/>
-            <circle cx="0" cy="27" r="10" fill="#fff"/>
-          </g>
-        </svg>
-        <span class="contact-map-badge">Mapa referencial</span>
-      </div>
-      <div class="contact-map-info">
-        <div class="contact-map-info-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>
-          <span>Av. Cardonal 2501, Puerto Montt, Región de Los Lagos</span>
+      <div class="contact-map reveal reveal-delay-2">
+        <div class="contact-map-visual" role="img" aria-label="Mapa referencial de la ubicación de Multi X en Puerto Montt">
+          <svg viewBox="0 0 800 340" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="800" height="340" fill="#EAF0F3"/>
+            <path d="M0 40h800M0 100h800M0 160h800M0 220h800M0 280h800" stroke="#D7E1E6" stroke-width="1"/>
+            <path d="M60 0v340M160 0v340M280 0v340M420 0v340M560 0v340M700 0v340" stroke="#D7E1E6" stroke-width="1"/>
+            <path d="M0 250C140 210 220 260 340 200 460 140 560 190 800 120" stroke="#C9D6DC" stroke-width="22" fill="none" stroke-linecap="round"/>
+            <path d="M0 250C140 210 220 260 340 200 460 140 560 190 800 120" stroke="#DCE6EA" stroke-width="16" fill="none" stroke-linecap="round"/>
+            <path d="M120 340C160 260 150 180 230 150" stroke="#C9D6DC" stroke-width="14" fill="none" stroke-linecap="round"/>
+            <path d="M540 0C560 60 520 100 560 170" stroke="#C9D6DC" stroke-width="14" fill="none" stroke-linecap="round"/>
+            <path d="M-20 300C120 340 260 300 400 340c120 30 260 -10 420 40v-40H-20Z" fill="#BFD8DE"/>
+            <g transform="translate(400,150)">
+              <ellipse cx="0" cy="38" rx="26" ry="8" fill="#0A2438" opacity=".12"/>
+              <path d="M0 0C-16 0 -28 12 -28 28c0 20 28 46 28 46s28-26 28-46C28 12 16 0 0 0Z" fill="#FF595A"/>
+              <circle cx="0" cy="27" r="10" fill="#fff"/>
+            </g>
+          </svg>
+          <span class="contact-map-badge">Mapa referencial</span>
         </div>
-        <div class="contact-map-info-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5c0-.6.4-1 1-1h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v3c0 .6-.4 1-1 1C10.6 19 4 12.4 4 5Z"/></svg>
-          <a class="phone" href="tel:+56652483700">+56 65 2483 700</a>
+        <div class="contact-map-info">
+          <div class="contact-map-info-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>
+            <span>Av. Cardonal 2501, Puerto Montt, Región de Los Lagos</span>
+          </div>
+          <div class="contact-map-info-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5c0-.6.4-1 1-1h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v3c0 .6-.4 1-1 1C10.6 19 4 12.4 4 5Z"/></svg>
+            <a class="phone" href="tel:+56652483700">+56 65 2483 700</a>
+          </div>
         </div>
       </div>
     </div>
