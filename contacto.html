@@ -498,7 +498,7 @@ body.page-solid-nav .site-nav{
 }
 .mega-footer-group{ display:flex; flex-direction:column; }
 .mega-footer-group .eyebrow{ margin-bottom:.9rem; }
-.mega-footer-tertiary{ display:flex; flex-direction:column; align-items:flex-start; gap:1rem; }
+.mega-footer-tertiary{ display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; gap:.6rem 2rem; }
 
 /* --- Botón terciario: solo texto en alta con interletrado + la misma
    flecha del hero, sin borde ni relleno. El subrayado aparece al hover. --- */
@@ -1444,6 +1444,40 @@ section{ padding-block:clamp(4.5rem, 8vw, 8rem); }
 .contact-map-info-item a.phone{ color:var(--ink); font-weight:700; }
 .contact-map-info-item a.phone:hover{ color:var(--coral); }
 
+
+/* ==========================================================
+   Menú: solo variante "con imagen", 3 columnas + Portales,
+   noticia fija con CTA en hover, íconos de link externo.
+   ========================================================== */
+.mega{ width:min(var(--mega-w, 620px), calc(100% - 2rem), 1080px); }
+.menu-variant-switch{ display:none; }
+
+.mega--preview .mega-cols{ grid-template-columns:1fr 1fr 1fr; }
+
+.mega-preview--static{ cursor:pointer; }
+.mega-preview-cta{
+  position:relative; z-index:1; display:inline-flex; align-items:center; gap:.35em;
+  margin-top:.7rem; font-family:var(--font-body); font-weight:600; font-size:.72rem;
+  letter-spacing:.06em; text-transform:uppercase; color:#fff;
+  opacity:0; transform:translateY(4px);
+  transition:opacity .25s var(--ease), transform .25s var(--ease);
+}
+.mega-preview--static:hover .mega-preview-cta,
+.mega-preview--static:focus-visible .mega-preview-cta{ opacity:1; transform:translateY(0); }
+
+.mega-link--external{ justify-content:space-between; align-items:center; }
+.mega-link--external .ext-ico{
+  width:16px; height:16px; flex-shrink:0; color:#fff; opacity:.5;
+  transition:opacity .2s var(--ease), transform .2s var(--ease);
+}
+.mega-link--external:hover .ext-ico{ opacity:1; transform:translate(1px,-1px); }
+
+@media (max-width:900px){
+  .mega--preview .mega-cols{ grid-template-columns:1fr 1fr; }
+}
+@media (max-width:700px){
+  .mega--preview .mega-cols{ grid-template-columns:1fr; }
+}
 </style>
 </head>
 <body>
@@ -1491,18 +1525,18 @@ section{ padding-block:clamp(4.5rem, 8vw, 8rem); }
 </header>
 
 <div class="nav-overlay">
-  <div class="mega">
+  <div class="mega mega--preview">
     <div class="mega-search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg>
       <input type="text" class="mega-search-input" placeholder="Buscar en el sitio..." aria-label="Buscar en el sitio (demo, no realiza búsquedas)" autocomplete="off">
     </div>
     <div class="mega-top">
-      <div class="mega-preview preview-business">
+      <a href="#" class="mega-preview mega-preview--static preview-company">
         <div class="mega-preview-overlay"></div>
-        <span class="mega-preview-eyebrow" data-preview-tag>41&deg;28'S &mdash; Puerto Montt</span>
-        <h3 class="mega-preview-title" data-preview-title>Nosotros</h3>
-        <p class="mega-preview-desc" data-preview-desc>Pioneros de la acuicultura chilena, integrados de la ova a la mesa.</p>
-      </div>
+        <span class="mega-preview-eyebrow">Noticias</span>
+        <h3 class="mega-preview-title">39 profesionales finalizan el programa de liderazgo femenino</h3>
+        <span class="mega-preview-cta">Leer noticia<span class="tertiary-arrow">&rsaquo;</span></span>
+      </a>
       <div class="mega-cols">
         <div class="mega-col">
           <span class="eyebrow">La Compañía</span>
@@ -1578,24 +1612,41 @@ section{ padding-block:clamp(4.5rem, 8vw, 8rem); }
             </li>
           </ul>
         </div>
+
+        <div class="mega-col">
+          <span class="eyebrow">Portales</span>
+          <ul>
+            <li>
+              <a class="mega-link mega-link--external" href="#">
+                <span><b>Portal Proveedores</b></span>
+                <svg class="ext-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M17 7H10M17 7V14"/></svg>
+              </a>
+            </li>
+            <li>
+              <a class="mega-link mega-link--external" href="#">
+                <span><b>Divin X</b></span>
+                <svg class="ext-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M17 7H10M17 7V14"/></svg>
+              </a>
+            </li>
+            <li>
+              <a class="mega-link mega-link--external" href="#">
+                <span><b>Trabaja con Nosotros</b></span>
+                <svg class="ext-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M17 7H10M17 7V14"/></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
 
     <div class="mega-footer">
-      <div class="mega-footer-group">
-        <span class="eyebrow">Portales</span>
-        <div class="mega-footer-tertiary">
-          <a href="#" class="btn-tertiary">Portal Proveedores<span class="tertiary-arrow">›</span></a>
-          <a href="#" class="btn-tertiary">Trabaja con Nosotros<span class="tertiary-arrow">›</span></a>
-        </div>
-      </div>
-
       <div class="mega-footer-group">
         <span class="eyebrow">Recursos</span>
         <div class="mega-footer-tertiary">
           <a href="#" class="btn-tertiary">Preguntas Frecuentes<span class="tertiary-arrow">›</span></a>
           <a href="#" class="btn-tertiary">Legislación<span class="tertiary-arrow">›</span></a>
           <a href="#" class="btn-tertiary">Canal de Denuncias<span class="tertiary-arrow">›</span></a>
+          <a href="#" class="btn-tertiary">Formulario ARCO<span class="tertiary-arrow">›</span></a>
         </div>
       </div>
 
@@ -1603,7 +1654,6 @@ section{ padding-block:clamp(4.5rem, 8vw, 8rem); }
         <span class="eyebrow">Síguenos</span>
         <div class="social">
           <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.6 4.1 5.5 3 5.5S1 4.6 1 3.5 1.9 1.5 3 1.5s1.98.9 1.98 2zM1.5 8h3v13h-3V8zm6 0h2.9v1.8h.04c.4-.76 1.4-1.8 3.2-1.8 3.4 0 4.3 2.2 4.3 5V21h-3v-6.6c0-1.6-.03-3.6-2.2-3.6-2.2 0-2.5 1.7-2.5 3.5V21h-3V8z"/></svg></a>
-          <a href="#" aria-label="X / Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3l7.5 9.3L3.2 21h2.4l6-6.8 5 6.8H21l-7.8-9.7L20.6 3h-2.4l-5.6 6.3L8 3H3z"/></svg></a>
           <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.2h2.4l.4-2.8h-2.8V9.1c0-.8.2-1.4 1.4-1.4h1.5V5.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v2.8h2.4V21h3.3z"/></svg></a>
           <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
         </div>
@@ -1611,11 +1661,6 @@ section{ padding-block:clamp(4.5rem, 8vw, 8rem); }
     </div>
   </div>
 
-  <div class="menu-variant-switch" role="group" aria-label="Variante del menú (solo para comparar opciones en este prototipo)">
-    <button type="button" class="variant-option is-active" data-variant="default">Predeterminado</button>
-    <button type="button" class="variant-option" data-variant="classic">Con iconos</button>
-    <button type="button" class="variant-option" data-variant="preview">Con imagen</button>
-  </div>
 </div>
 
 <!-- ===================== HERO (con teln redondeado de salida) ===================== -->
@@ -1704,7 +1749,6 @@ section{ padding-block:clamp(4.5rem, 8vw, 8rem); }
     <a href="index.html" class="logo-mark"><img src="data:image/png;base64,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" alt="Multi X"></a>
     <div class="social">
       <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.6 4.1 5.5 3 5.5S1 4.6 1 3.5 1.9 1.5 3 1.5s1.98.9 1.98 2zM1.5 8h3v13h-3V8zm6 0h2.9v1.8h.04c.4-.76 1.4-1.8 3.2-1.8 3.4 0 4.3 2.2 4.3 5V21h-3v-6.6c0-1.6-.03-3.6-2.2-3.6-2.2 0-2.5 1.7-2.5 3.5V21h-3V8z"/></svg></a>
-      <a href="#" aria-label="X / Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3l7.5 9.3L3.2 21h2.4l6-6.8 5 6.8H21l-7.8-9.7L20.6 3h-2.4l-5.6 6.3L8 3H3z"/></svg></a>
       <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.2h2.4l.4-2.8h-2.8V9.1c0-.8.2-1.4 1.4-1.4h1.5V5.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v2.8h2.4V21h3.3z"/></svg></a>
       <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
     </div>
@@ -1734,6 +1778,7 @@ section{ padding-block:clamp(4.5rem, 8vw, 8rem); }
       <div class="footer-links-col">
         <span class="eyebrow">Portales</span>
         <a href="#" class="btn-tertiary">Portal Proveedores<span class="tertiary-arrow">&rsaquo;</span></a>
+        <a href="#" class="btn-tertiary">Divin X<span class="tertiary-arrow">&rsaquo;</span></a>
         <a href="#" class="btn-tertiary">Trabaja con Nosotros<span class="tertiary-arrow">&rsaquo;</span></a>
       </div>
       <div class="footer-links-col">
@@ -1741,6 +1786,7 @@ section{ padding-block:clamp(4.5rem, 8vw, 8rem); }
         <a href="#" class="btn-tertiary">Preguntas Frecuentes<span class="tertiary-arrow">&rsaquo;</span></a>
         <a href="#" class="btn-tertiary">Legislación<span class="tertiary-arrow">&rsaquo;</span></a>
         <a href="#" class="btn-tertiary">Canal de Denuncias<span class="tertiary-arrow">&rsaquo;</span></a>
+        <a href="#" class="btn-tertiary">Formulario ARCO<span class="tertiary-arrow">&rsaquo;</span></a>
       </div>
     </div>
   </div>
@@ -2008,39 +2054,6 @@ document.addEventListener('DOMContentLoaded', () => {
      un acceso, se actualiza la foto, el título y la bajada del panel
      de la izquierda con los data-* que ya tenía cada link. */
   const megaPreview = document.querySelector('.mega-preview');
-  const previewTag = document.querySelector('[data-preview-tag]');
-  const previewTitle = document.querySelector('[data-preview-title]');
-  const previewDesc = document.querySelector('[data-preview-desc]');
-  if (megaPreview && previewTitle && previewDesc) {
-    document.querySelectorAll('.mega-link').forEach((link) => {
-      link.addEventListener('mouseenter', () => {
-        const imgKey = link.dataset.previewImg;
-        if (imgKey) {
-          megaPreview.classList.remove('preview-company', 'preview-business', 'preview-salmon', 'preview-purple');
-          megaPreview.classList.add('preview-' + imgKey);
-        }
-        if (previewTag) previewTag.textContent = link.dataset.tag || '';
-        previewTitle.textContent = link.dataset.title || '';
-        previewDesc.textContent = link.dataset.desc || '';
-      });
-    });
-  }
-
-  /* Selector temporal (solo para este prototipo) para comparar en vivo
-     las 3 opciones del menú: predeterminado, con iconos, o con imagen */
-  const variantOptions = document.querySelectorAll('.variant-option');
-  if (variantOptions.length && mega) {
-    variantOptions.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        variantOptions.forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        mega.classList.remove('mega--classic', 'mega--preview');
-        if (btn.dataset.variant === 'classic') mega.classList.add('mega--classic');
-        if (btn.dataset.variant === 'preview') mega.classList.add('mega--preview');
-      });
-    });
-  }
-
   /* Tabs visuales del formulario de contacto */
   document.querySelectorAll('.reason-tabs').forEach(group => {
     group.querySelectorAll('button').forEach(btn => {
