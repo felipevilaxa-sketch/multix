@@ -286,15 +286,14 @@ body.page-solid-nav .site-nav{
    izquierda, mucho más cerca del logo que del ícono de menú). El logo
    en cambio solo aparece al hacer scroll. --- */
 .nav-links{
-  position:absolute;
-  left:50%;
-  top:50%;
-  transform:translate(-50%, -50%);
-  display:flex; align-items:center; gap:2.2rem;
+  grid-column:2;
+  justify-self:start;
+  margin-left:1.6rem;
+  display:flex; align-items:center; gap:1.6rem;
   transition:opacity .35s var(--ease), visibility .35s;
 }
 .site-nav.links-hidden .nav-links,
-.site-nav.links-hidden .lang-switch{ opacity:0; visibility:hidden; pointer-events:none; }
+.site-nav.links-hidden .nav-actions{ opacity:0; visibility:hidden; pointer-events:none; }
 .nav-links a{
   color:#fff;
   font-weight:500;
@@ -326,7 +325,6 @@ body.page-solid-nav .site-nav{
    sitio. Sigue la misma tipografía de los accesos del header y se
    adapta al mismo tema claro/oscuro. --- */
 .lang-switch{
-  grid-column:3;
   display:flex; align-items:center; gap:.4rem;
   transition:opacity .35s var(--ease), visibility .35s;
 }
@@ -382,7 +380,7 @@ body.page-solid-nav .site-nav{
 
 /* --- Mega menú --- */
 .mega{
-  margin-top:clamp(5.5rem, 11vw, 7.2rem);
+  margin-top:clamp(4.3rem, 9vw, 5rem);
   width:min(var(--mega-w, 620px), calc(100% - 2rem), 880px);
   background:var(--navy-deep);
   border:1px solid var(--navy-line);
@@ -425,7 +423,7 @@ body.page-solid-nav .site-nav{
 }
 .mega-preview-overlay{
   position:absolute; inset:0;
-  background:linear-gradient(195deg, rgba(0,28,54,.1) 30%, rgba(0,17,34,.92) 100%);
+  background:linear-gradient(195deg, rgba(0,17,34,.45) 0%, rgba(0,17,34,.92) 100%);
 }
 .mega-preview-eyebrow{
   position:relative; z-index:1;
@@ -434,21 +432,21 @@ body.page-solid-nav .site-nav{
 }
 .mega-preview-title{
   position:relative; z-index:1;
-  font-family:'Montserrat', var(--font-display); font-weight:500; font-size:1.3rem;
-  line-height:1.2; color:#fff; margin:0 0 .6rem;
+  font-family:'Montserrat', var(--font-display); font-weight:500; font-size:1.05rem;
+  line-height:1.25; color:#fff; margin:0 0 .6rem;
 }
 .mega-preview-desc{
   position:relative; z-index:1;
   font-family:'Work Sans', var(--font-body);
   font-size:.86rem; color:#CFE1E8; margin:0; max-width:30ch; line-height:1.45;
 }
-.mega--preview .mega-top{ display:grid; grid-template-columns:300px 1fr; gap:0; }
+.mega--preview .mega-top{ display:grid; grid-template-columns:300px max-content; gap:0; }
 .mega--preview .mega-preview{
   display:flex; flex-direction:column; justify-content:flex-end;
-  margin:1.2rem; padding:1.5rem;
+  margin:1.2rem; padding:1.2rem;
   border-radius:14px; overflow:hidden;
   border:1px solid var(--navy-line);
-  min-height:340px;
+  min-height:220px;
 }
 .mega--preview .mega-link small{ display:none; }
 
@@ -463,7 +461,7 @@ body.page-solid-nav .site-nav{
   font-family:'Montserrat', var(--font-display); font-weight:600;
   letter-spacing:.14em; text-transform:uppercase; font-size:.72rem;
 }
-.mega-col ul{ display:flex; flex-direction:column; gap:1.5rem; }
+.mega-col ul{ display:flex; flex-direction:column; gap:1rem; }
 .mega--classic .mega-col ul{ gap:.15rem; }
 .mega-link{
   display:flex; gap:.85rem; align-items:flex-start;
@@ -471,7 +469,7 @@ body.page-solid-nav .site-nav{
   transition:background .2s var(--ease);
 }
 .mega-link .ico{ display:none; }
-.mega-link b{ display:block; color:#fff; font-size:24px; font-weight:300; font-family:'Montserrat', var(--font-display); }
+.mega-link b{ display:block; color:#fff; font-size:16px; font-weight:300; font-family:'Montserrat', var(--font-display); }
 .mega-link small{ display:none; }
 
 /* --- Variante "Con iconos" (la opción clásica original): íconos,
@@ -487,7 +485,7 @@ body.page-solid-nav .site-nav{
 .mega-footer{
   border-top:1px solid var(--navy-line);
   padding:1.6rem 2.2rem;
-  display:flex; align-items:flex-start; justify-content:space-between; gap:2.4rem; flex-wrap:wrap;
+  display:flex; align-items:flex-start; justify-content:space-between; gap:2.4rem;
 }
 .mega:not(.mega--classic):not(.mega--preview) .mega-footer{
   border-top:none; position:relative;
@@ -496,9 +494,10 @@ body.page-solid-nav .site-nav{
   content:""; position:absolute; top:0; left:2.2rem; right:2.2rem;
   height:1px; background:var(--navy-line);
 }
-.mega-footer-group{ display:flex; flex-direction:column; }
+.mega-footer-group{ display:flex; flex-direction:column; flex:1 1 auto; min-width:0; }
+.mega-footer-group--social{ flex:0 0 auto; }
 .mega-footer-group .eyebrow{ margin-bottom:.9rem; }
-.mega-footer-tertiary{ display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; gap:.6rem 2rem; }
+.mega-footer-tertiary{ display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; gap:.6rem 1.2rem; }
 
 /* --- Botón terciario: solo texto en alta con interletrado + la misma
    flecha del hero, sin borde ni relleno. El subrayado aparece al hover. --- */
@@ -516,7 +515,7 @@ body.page-solid-nav .site-nav{
 @media (max-width: 860px){
   .mega-cols{ grid-template-columns:1fr; padding:1.2rem 1.4rem; }
   .mega-footer{ padding:1.1rem 1.4rem; flex-direction:column; align-items:flex-start; gap:1.6rem; }
-  .mega{ margin-top:5.5rem; border-radius:10px; }
+  .mega{ margin-top:4.3rem; border-radius:10px; }
   .mega--preview .mega-top{ grid-template-columns:1fr; }
   .mega--preview .mega-preview{ display:none; }
   .mega-link small{ display:block; }
@@ -1449,17 +1448,17 @@ section{ padding-block:clamp(4.5rem, 8vw, 8rem); }
    Menú: solo variante "con imagen", 3 columnas + Portales,
    noticia fija con CTA en hover, íconos de link externo.
    ========================================================== */
-.mega{ width:min(var(--mega-w, 620px), calc(100% - 2rem), 1080px); }
+.mega{ width:max-content; max-width:calc(100% - 2rem); }
 .menu-variant-switch{ display:none; }
 
-.mega--preview .mega-cols{ grid-template-columns:1fr 1fr 1fr; }
+.mega--preview .mega-cols{ grid-template-columns:repeat(3, minmax(150px, max-content)); gap:1rem 1.6rem; }
 
 .mega-preview--static{ cursor:pointer; }
 .mega-preview-cta{
-  position:relative; z-index:1; display:inline-flex; align-items:center; gap:.35em;
-  margin-top:.7rem; font-family:var(--font-body); font-weight:600; font-size:.72rem;
+  position:absolute; top:1.2rem; left:1.2rem; z-index:1; display:inline-flex; align-items:center; gap:.35em;
+  font-family:var(--font-body); font-weight:600; font-size:.72rem;
   letter-spacing:.06em; text-transform:uppercase; color:#fff;
-  opacity:0; transform:translateY(4px);
+  opacity:0; transform:translateY(-4px);
   transition:opacity .25s var(--ease), transform .25s var(--ease);
 }
 .mega-preview--static:hover .mega-preview-cta,
@@ -1477,6 +1476,33 @@ section{ padding-block:clamp(4.5rem, 8vw, 8rem); }
 }
 @media (max-width:700px){
   .mega--preview .mega-cols{ grid-template-columns:1fr; }
+}
+
+/* --- Header: boton Portal Proveedores a la izquierda del selector de idioma --- */
+.nav-actions{
+  grid-column:3;
+  display:flex; align-items:center; gap:1.5rem;
+  transition:opacity .35s var(--ease), visibility .35s;
+}
+.nav-provider-link{
+  display:inline-flex; align-items:center; gap:.4rem;
+  color:#fff; opacity:.65; font-weight:500; font-size:.7rem;
+  letter-spacing:.1em; text-transform:uppercase;
+  text-decoration:none;
+  transition:opacity .2s var(--ease);
+}
+.nav-provider-link:hover{ opacity:1; }
+.nav-provider-link .ext-ico{
+  width:13px; height:13px; flex-shrink:0;
+  transition:transform .2s var(--ease);
+}
+.nav-provider-link:hover .ext-ico{ transform:translate(1px,-1px); }
+.mega-footer-tertiary .btn-tertiary{ opacity:.65; transition:opacity .2s var(--ease); }
+.mega-footer-tertiary .btn-tertiary:hover{ opacity:1; }
+.mega-col .eyebrow,
+.mega-footer-group .eyebrow{ font-size:.6rem; }
+@media (max-width:760px){
+  .nav-provider-link{ display:none; }
 }
 </style>
 </head>
@@ -1513,16 +1539,23 @@ section{ padding-block:clamp(4.5rem, 8vw, 8rem); }
       <a href="inversionistas.html">Inversionistas</a>
       <a href="contacto.html" class="current">Contacto</a>
     </nav>
-    <div class="lang-switch" role="group" aria-label="Selector de idioma">
+    <div class="nav-actions">
+      <a href="#" class="nav-provider-link">
+        Portal Proveedores
+        <svg class="ext-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M17 7H10M17 7V14"/></svg>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Selector de idioma">
       <button type="button" class="lang-switch-option is-active" data-lang="es">ES</button>
       <span class="lang-switch-divider">/</span>
       <button type="button" class="lang-switch-option" data-lang="en">EN</button>
+    </div>
     </div>
     <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
 </header>
+
 
 <div class="nav-overlay">
   <div class="mega mega--preview">
@@ -1624,7 +1657,7 @@ section{ padding-block:clamp(4.5rem, 8vw, 8rem); }
             </li>
             <li>
               <a class="mega-link mega-link--external" href="#">
-                <span><b>Divin X</b></span>
+                <span><b>Diving X</b></span>
                 <svg class="ext-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17L17 7M17 7H10M17 7V14"/></svg>
               </a>
             </li>
@@ -1660,7 +1693,6 @@ section{ padding-block:clamp(4.5rem, 8vw, 8rem); }
       </div>
     </div>
   </div>
-
 </div>
 
 <!-- ===================== HERO (con teln redondeado de salida) ===================== -->
@@ -1778,7 +1810,7 @@ section{ padding-block:clamp(4.5rem, 8vw, 8rem); }
       <div class="footer-links-col">
         <span class="eyebrow">Portales</span>
         <a href="#" class="btn-tertiary">Portal Proveedores<span class="tertiary-arrow">&rsaquo;</span></a>
-        <a href="#" class="btn-tertiary">Divin X<span class="tertiary-arrow">&rsaquo;</span></a>
+        <a href="#" class="btn-tertiary">Diving X<span class="tertiary-arrow">&rsaquo;</span></a>
         <a href="#" class="btn-tertiary">Trabaja con Nosotros<span class="tertiary-arrow">&rsaquo;</span></a>
       </div>
       <div class="footer-links-col">
